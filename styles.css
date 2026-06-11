@@ -25,13 +25,15 @@ html {
 }
 
 html[data-theme="light"] {
-  --bg-primary: #ffffff;
-  --bg-secondary: #f5f5f5;
-  --bg-tertiary: #e8e8e8;
-  --text-primary: #1a1a1a;
-  --text-secondary: #4a4a4a;
-  --text-tertiary: #7a7a7a;
-  --border-color: #d0d0d0;
+  --bg-primary: #f9fafb;
+  --bg-secondary: #f3f4f6;
+  --bg-tertiary: #e5e7eb;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --accent-cyan: #0891b2;
+  --accent-cyan-light: #06b6d4;
+  --border-color: #cbd5e1;
 }
 
 body {
@@ -753,6 +755,55 @@ a:hover {
   }
 }
 
+@keyframes floatUp {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(6, 182, 212, 0.2);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rotateIn {
+  from {
+    opacity: 0;
+    transform: rotateY(90deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotateY(0deg);
+  }
+}
+
 .animate-fadeIn {
   animation: fadeIn 0.6s ease-out forwards;
 }
@@ -815,39 +866,53 @@ section {
 }
 
 ::-webkit-scrollbar-track {
-  background: #000;
+  background: #f9fafb;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: linear-gradient(to bottom, #0891b2, #06b6d4);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #52525b;
+  background: linear-gradient(to bottom, #0e7490, #0891b2);
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #f3f4f6;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #0891b2, #06b6d4);
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #0e7490, #0891b2);
 }
 
 /* ==================== Light Mode Specific Styles ==================== */
 /* Light Mode Navigation */
 html[data-theme="light"] nav {
-  background-color: rgba(255, 255, 255, 0.95);
-  border-bottom-color: #d0d0d0;
+  background: linear-gradient(135deg, rgba(249, 250, 251, 0.98) 0%, rgba(243, 244, 246, 0.98) 100%);
+  border-bottom-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
 }
 
 html[data-theme="light"] .bg-black/80 {
-  background-color: rgb(255 255 255 / 0.95);
+  background: linear-gradient(135deg, rgba(249, 250, 251, 0.95) 0%, rgba(243, 244, 246, 0.95) 100%);
+  backdrop-filter: blur(8px);
 }
 
 html[data-theme="light"] .bg-cyan-400\/10 {
-  background-color: rgb(6 182 212 / 0.05);
+  background-color: rgb(8 145 178 / 0.08);
 }
 
 html[data-theme="light"] .bg-cyan-500\/10 {
-  background-color: rgb(6 182 212 / 0.05);
+  background-color: rgb(8 145 178 / 0.08);
 }
 
 html[data-theme="light"] .bg-cyan-500\/20 {
-  background-color: rgb(6 182 212 / 0.1);
+  background-color: rgb(8 145 178 / 0.12);
 }
 
 html[data-theme="light"] .skill-badge {
@@ -888,3 +953,190 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb {
 html[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
   background: #a0a0a0;
 }
+
+/* ==================== Light Mode Card Hover Effects ==================== */
+html[data-theme="light"] .project-card {
+  background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+html[data-theme="light"] .project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(8, 145, 178, 0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+html[data-theme="light"] .project-card:hover::before {
+  left: 100%;
+}
+
+html[data-theme="light"] .project-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 24px rgba(8, 145, 178, 0.15), 0 0 40px rgba(8, 145, 178, 0.1);
+  border-color: #0891b2;
+}
+
+/* ==================== Light Mode Skill Badge Animations ==================== */
+html[data-theme="light"] .skill-badge {
+  background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 100%);
+  border: 1px solid #0891b2;
+  color: #0c4a6e;
+  transition: all 0.3s ease;
+  animation: floatUp 3s ease-in-out infinite;
+}
+
+html[data-theme="light"] .skill-badge:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+html[data-theme="light"] .skill-badge:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+html[data-theme="light"] .skill-badge:nth-child(4) {
+  animation-delay: 0.9s;
+}
+
+html[data-theme="light"] .skill-badge:hover {
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+  color: #f9fafb;
+  transform: scale(1.1) rotate(-2deg);
+  box-shadow: 0 8px 16px rgba(8, 145, 178, 0.2);
+}
+
+/* ==================== Light Mode Button Animations ==================== */
+html[data-theme="light"] button,
+html[data-theme="light"] a.button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+}
+
+html[data-theme="light"] button::after,
+html[data-theme="light"] a.button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(249, 250, 251, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+html[data-theme="light"] button:hover::after,
+html[data-theme="light"] a.button:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+html[data-theme="light"] button:hover,
+html[data-theme="light"] a.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(8, 145, 178, 0.25);
+}
+
+/* ==================== Light Mode Heading Animations ==================== */
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3 {
+  background: linear-gradient(135deg, #0c4a6e 0%, #0891b2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: slideInLeft 0.8s ease-out;
+}
+
+/* ==================== Light Mode Achievement Item Animations ==================== */
+html[data-theme="light"] .achievement-item {
+  background: linear-gradient(135deg, rgba(8, 145, 178, 0.05) 0%, rgba(6, 182, 212, 0.05) 100%);
+  border: 1px solid #cbd5e1;
+  transition: all 0.4s ease;
+  animation: scaleIn 0.6s ease-out backwards;
+}
+
+html[data-theme="light"] .achievement-item:hover {
+  transform: translateX(8px);
+  border-color: #0891b2;
+  background: linear-gradient(135deg, rgba(8, 145, 178, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+  box-shadow: 0 4px 12px rgba(8, 145, 178, 0.12);
+}
+
+/* ==================== Light Mode Link Hover Effects ==================== */
+html[data-theme="light"] .nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+  color: #475569;
+}
+
+html[data-theme="light"] .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #0891b2, #06b6d4);
+  transition: width 0.3s ease;
+}
+
+html[data-theme="light"] .nav-link:hover {
+  color: #0891b2;
+}
+
+html[data-theme="light"] .nav-link:hover::after {
+  width: 100%;
+}
+
+/* ==================== Light Mode Theme Toggle Button ==================== */
+html[data-theme="light"] #theme-toggle {
+  border-color: #0891b2;
+  background-color: rgba(8, 145, 178, 0.08);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html[data-theme="light"] #theme-toggle:hover {
+  background-color: rgba(8, 145, 178, 0.15);
+  transform: scale(1.1) rotate(20deg);
+  box-shadow: 0 0 20px rgba(8, 145, 178, 0.2);
+}
+
+/* ==================== Light Mode Section Separators ==================== */
+html[data-theme="light"] section {
+  position: relative;
+}
+
+html[data-theme="light"] section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #0891b2, transparent);
+  transform: translateX(-50%);
+  animation: expandWidth 1.5s ease-in-out forwards;
+  animation-delay: 0.5s;
+}
+
+@keyframes expandWidth {
+  from {
+    width: 0;
+  }
+  to {
+    width: 80%;
+  }
+}
+
