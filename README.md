@@ -130,7 +130,6 @@ Navigation links use smooth scroll behavior for better UX.
 ## 📧 Contact Information
 
 - **Email**: mohammadmehfooz9755@gmail.com
-- **Phone**: +91 9872575890
 - **LinkedIn**: linkedin.com/in/mohammadmehfooz9755
 - **GitHub**: github.com/mohammadmehfooz9755
 
