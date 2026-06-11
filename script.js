@@ -8,11 +8,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // Function to update icons
   function updateIcons(theme) {
     if (theme === 'light') {
-      sunIcon.classList.add('hidden');
-      moonIcon.classList.remove('hidden');
+      sunIcon.style.display = 'none';
+      moonIcon.style.display = 'block';
     } else {
-      sunIcon.classList.remove('hidden');
-      moonIcon.classList.add('hidden');
+      sunIcon.style.display = 'block';
+      moonIcon.style.display = 'none';
     }
   }
   
