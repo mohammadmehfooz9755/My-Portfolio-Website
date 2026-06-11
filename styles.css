@@ -9,11 +9,45 @@ html {
   scroll-behavior: smooth;
 }
 
+/* ==================== Theme Variables ==================== */
+:root {
+  --bg-primary: #000;
+  --bg-secondary: #18181b;
+  --bg-tertiary: #27272a;
+  --text-primary: #fff;
+  --text-secondary: #a1a1a5;
+  --text-tertiary: #71717a;
+  --accent-cyan: #06b6d4;
+  --accent-cyan-light: #22d3ee;
+  --accent-blue: #3b82f6;
+  --border-color: #27272a;
+  --transition: all 0.3s ease;
+}
+
+html[data-theme="light"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --bg-tertiary: #e8e8e8;
+  --text-primary: #1a1a1a;
+  --text-secondary: #4a4a4a;
+  --text-tertiary: #7a7a7a;
+  --border-color: #d0d0d0;
+}
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-  background-color: #000;
-  color: #fff;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
   line-height: 1.6;
+  transition: var(--transition);
+}
+
+a {
+  text-decoration: none !important;
+}
+
+a:hover {
+  text-decoration: none !important;
 }
 
 /* ==================== Utility Classes ==================== */
@@ -27,15 +61,15 @@ body {
 }
 
 .bg-black {
-  background-color: #000;
+  background-color: var(--bg-primary);
 }
 
 .bg-zinc-900 {
-  background-color: #18181b;
+  background-color: var(--bg-secondary);
 }
 
 .bg-zinc-800 {
-  background-color: #27272a;
+  background-color: var(--bg-tertiary);
 }
 
 .bg-gradient-to-br {
@@ -63,23 +97,23 @@ body {
 }
 
 .text-white {
-  color: #fff;
+  color: var(--text-primary);
 }
 
 .text-zinc-300 {
-  color: #d4d4d8;
+  color: var(--text-secondary);
 }
 
 .text-zinc-400 {
-  color: #a1a1a5;
+  color: var(--text-secondary);
 }
 
 .text-zinc-500 {
-  color: #71717a;
+  color: var(--text-tertiary);
 }
 
 .text-zinc-600 {
-  color: #52525b;
+  color: var(--text-tertiary);
 }
 
 .text-cyan-400 {
@@ -91,7 +125,7 @@ body {
 }
 
 .border-zinc-800 {
-  border-color: #27272a;
+  border-color: var(--border-color);
 }
 
 .border-cyan-500 {
@@ -620,21 +654,23 @@ body {
 
 .nav-link:hover {
   color: #22d3ee;
+  text-decoration: none;
 }
 
 .nav-link::after {
   content: '';
   position: absolute;
   width: 0;
-  height: 2px;
+  height: 0;
   bottom: 0;
   left: 0;
-  background-color: #22d3ee;
-  transition: width 300ms ease;
+  background-color: transparent;
+  transition: width 0ms;
 }
 
 .nav-link:hover::after {
-  width: 100%;
+  width: 0;
+  background-color: transparent;
 }
 
 /* ==================== Skill Badges ==================== */
@@ -789,4 +825,60 @@ section {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #52525b;
+}
+
+/* ==================== Light Mode Specific Styles ==================== */
+html[data-theme="light"] .bg-black\/80 {
+  background-color: rgb(255 255 255 / 0.9);
+}
+
+html[data-theme="light"] .bg-cyan-400\/10 {
+  background-color: rgb(6 182 212 / 0.05);
+}
+
+html[data-theme="light"] .bg-cyan-500\/10 {
+  background-color: rgb(6 182 212 / 0.05);
+}
+
+html[data-theme="light"] .bg-cyan-500\/20 {
+  background-color: rgb(6 182 212 / 0.1);
+}
+
+html[data-theme="light"] .skill-badge {
+  background-color: #f0f0f0;
+  border-color: #d0d0d0;
+  color: #4a4a4a;
+}
+
+html[data-theme="light"] .skill-badge:hover {
+  background-color: #e0e0e0;
+  color: #06b6d4;
+}
+
+html[data-theme="light"] .nav-link {
+  color: #666;
+}
+
+html[data-theme="light"] .nav-link:hover {
+  color: #06b6d4;
+}
+
+html[data-theme="light"] .text-cyan-400 {
+  color: #0891b2;
+}
+
+html[data-theme="light"] a:hover {
+  color: #06b6d4;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #f5f5f5;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #d0d0d0;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: #a0a0a0;
 }
