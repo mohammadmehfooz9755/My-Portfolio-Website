@@ -2,10 +2,24 @@
 document.addEventListener('DOMContentLoaded', () => {
   const themeToggle = document.getElementById('theme-toggle');
   const html = document.documentElement;
+  const sunIcon = document.getElementById('sun-icon');
+  const moonIcon = document.getElementById('moon-icon');
   
-  // Initialize theme from localStorage or default to dark
-  const currentTheme = localStorage.getItem('theme') || 'dark';
+  // Function to update icons
+  function updateIcons(theme) {
+    if (theme === 'light') {
+      sunIcon.classList.add('hidden');
+      moonIcon.classList.remove('hidden');
+    } else {
+      sunIcon.classList.remove('hidden');
+      moonIcon.classList.add('hidden');
+    }
+  }
+  
+  // Initialize theme from localStorage or default to light
+  const currentTheme = localStorage.getItem('theme') || 'light';
   html.setAttribute('data-theme', currentTheme);
+  updateIcons(currentTheme);
   
   // Theme toggle functionality
   themeToggle.addEventListener('click', () => {
@@ -14,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     html.setAttribute('data-theme', newTheme);
     localStorage.setItem('theme', newTheme);
+    updateIcons(newTheme);
     
     // Add animation
     themeToggle.style.transform = 'rotate(180deg)';
